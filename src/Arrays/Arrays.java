@@ -288,13 +288,13 @@ public class Arrays {
         todos los números impares a las celdas restantes. Utiliza arrays auxiliares si
         es necesario.
          */
-/*
+ /*
         int[] num = new int[20];
 
         for (int i = 0; i < 20; i++) {
             num[i] = (int) (Math.random() * 101);             //  nº entre 0 y 100
         }
-*/
+         */
         //--------------------Ejercicio 11 (7.4.1)--------------------\\
 /*        
         Realiza un programa que pida 10 números por teclado y que los almacene en
@@ -304,10 +304,11 @@ public class Arrays {
         no son primos) de tal forma que no se pierda ninguno. Al final se debe mostrar
         el array resultante.
          */
-/*
+ /*
         Scanner teclado = new Scanner(System.in);
         int[] num = new int[10];
         
+        // bucle para los 10 nº
         System.out.println("Dime diez numeros enteros");
         for (int i = 0; i < 10; i++) {
             System.out.println("Numero " + (i + 1 + ":"));
@@ -361,7 +362,44 @@ public class Arrays {
             System.out.print("\t" + ordenado[i]);
         }
         System.out.println(" ");
-*/
+         */
+        //--------------------Ejercicio 12 (7.4.1)--------------------\\
+/*        
+        Realiza un programa que pida 10 números por teclado y que los almacene en
+        un array. A continuación se mostrará el contenido de ese array junto al índice
+        (0 – 9). Seguidamente el programa pedirá dos posiciones a las que llamaremos
+        “inicial” y “final”. Se debe comprobar que inicial es menor que final y que
+        ambos números están entre 0 y 9. El programa deberá colocar el número de
+        la posición inicial en la posición final, rotando el resto de números para que no
+        se pierda ninguno. Al final se debe mostrar el array resultante.
+        Por ejemplo, para inicial = 3 y final = 7:        
+         */
+        Scanner teclado = new Scanner(System.in);
+        int[] num = new int[10];
+
+         // bucle para los 10 nº
+        System.out.println("Dime diez numeros enteros");
+        for (int i = 0; i < 10; i++) {
+            System.out.println("Numero " + (i + 1 + ":"));
+            num[i] = teclado.nextInt();
+
+            if (num[i] < 0) {
+                System.out.println("Introduce un numero positivo");
+            }
+        }
+        // bucle para el "indice"
+        System.out.print("Indice");
+        for (int i = 0; i < 10; i++) {
+            System.out.print("\t" + i);
+        }
+        System.out.println();
+        // bucle para el "valor" sin ordenar por los primos
+        System.out.print("Valor");
+        for (int i = 0; i < 10; i++) {
+            System.out.print("\t" + num[i]);
+        }
+        System.out.println();
+
     }
 
 }
