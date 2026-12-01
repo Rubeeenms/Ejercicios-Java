@@ -291,10 +291,48 @@ public class Arrays {
  /*
         int[] num = new int[20];
 
-        for (int i = 0; i < 20; i++) {
-            num[i] = (int) (Math.random() * 101);             //  nº entre 0 y 100
+    // rellenar con números entre 0 y 100
+    for (int i = 0; i < 20; i++) {
+        num[i] = (int) (Math.random() * 101);
+    }
+
+    // mostrar el array original
+    System.out.println("Original:");
+    for (int i = 0; i < 20; i++) {
+        System.out.print(num[i] + " ");
+    }
+
+    // array auxiliar
+    int[] aux = new int[20];
+    int k = 0;   // siguiente posición libre del auxiliar
+
+    // 1ª pasada: copiar los pares
+    for (int i = 0; i < 20; i++) {
+        if (num[i] % 2 == 0) {
+            aux[k] = num[i];
+            k++;
         }
-         */
+    }
+
+    // 2ª pasada: copiar los impares
+    for (int i = 0; i < 20; i++) {
+        if (num[i] % 2 != 0) {
+            aux[k] = num[i];
+            k++;
+        }
+    }
+
+    // pasar el resultado al array original
+    for (int i = 0; i < 20; i++) {
+        num[i] = aux[i];
+    }
+
+    // mostrar el array reordenado
+    System.out.println("\n\nPares primero, impares después:");
+    for (int i = 0; i < 20; i++) {
+        System.out.print(num[i] + " ");
+    }
+    System.out.println();         */
         //--------------------Ejercicio 11 (7.4.1)--------------------\\
 /*        
         Realiza un programa que pida 10 números por teclado y que los almacene en
