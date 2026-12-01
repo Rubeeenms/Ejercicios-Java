@@ -374,6 +374,7 @@ public class Arrays {
         se pierda ninguno. Al final se debe mostrar el array resultante.
         Por ejemplo, para inicial = 3 y final = 7:        
          */
+ /*
         Scanner teclado = new Scanner(System.in);
         int[] num = new int[10];
 
@@ -399,7 +400,281 @@ public class Arrays {
             System.out.print("\t" + num[i]);
         }
         System.out.println();
+         */
+        //--------------------Ejercicio 13 (7.4.1)--------------------\\
+/*        
+        Escribe un programa que rellene un array de 100 elementos con números ente-
+        ros aleatorios comprendidos entre 0 y 500 (ambos incluidos). A continuación
+        el programa mostrará el array y preguntará si el usuario quiere destacar el
+        máximo o el mínimo. Seguidamente se volverá a mostrar el array escribiendo
+        el número destacado entre dobles asteriscos.
+         */
+ /*
+        Scanner teclado = new Scanner(System.in);
+        int[] numeros = new int[100];
 
+        // rellenar el array con enteros aleatorios entre 0 y 500
+        for (int i = 0; i < 100; i++) {
+            numeros[i] = (int) (Math.random() * 501);
+        }
+
+        // Mostrar el array
+        for (int i = 0; i < 100; i++) {
+            System.out.print(numeros[i] + " ");
+        }
+        System.out.println();
+
+        // calcular max y min
+        int max = numeros[0];
+        int min = numeros[0];
+        for (int i = 1; i < 100; i++) {
+            if (numeros[i] > max) {
+                max = numeros[i];
+            }
+            if (numeros[i] < min) {
+                min = numeros[i];
+            }
+        }
+
+        // sout min o max
+        int opcion;
+        do {
+            System.out.print("1 - minimo, 2 - maximo: ");
+            opcion = teclado.nextInt();
+        } while (opcion != 1 && opcion != 2);
+
+        int destacado;
+        if (opcion == 1) {
+            destacado = min;
+        } else {
+            destacado = max;
+        }
+
+        // destacar el seleccionado
+        for (int i = 0; i < 100; i++) {
+            if (numeros[i] == destacado) {
+                System.out.print("**" + numeros[i] + "** ");
+            } else {
+                System.out.print(numeros[i] + " ");
+            }
+        }
+         */
+        //--------------------Ejercicio 14 (7.4.1)--------------------\\                                                               xxxxxxxxx
+/*        
+        Escribe un programa que pida 8 palabras y las almacene en un array. A
+        continuación, las palabras correspondientes a colores se deben almacenar al
+        comienzo y las que no son colores a continuación. Puedes utilizar tantos arrays
+        auxiliares como quieras. Los colores que conoce el programa deben estar en
+        otro array y son los siguientes: verde, rojo, azul, amarillo, naranja, rosa, negro,
+        blanco y morado..
+         */
+ /*
+        Scanner teclado = new Scanner(System.in);
+        String[] palabras = new String[8];
+        String[] resultado = new String[8];
+        String[] colores = {"verde", "rojo", "azul", "amarillo", "naranja",
+            "rosa", "negro", "blanco", "morado"};
+ 
+        // Pedir las 8 palabras
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Introduce la palabra " + (i + 1) + ": ");
+            palabras[i] = teclado.next();
+        }
+ 
+        // Primero se copian a resultado las palabras que son colores
+        int posicion = 0;
+        for (int i = 0; i < 8; i++) {
+            boolean esColor = false;
+            for (int j = 0; j < colores.length; j++) {
+                if (palabras[i].equals(colores[j])) {
+                    esColor = true;
+                }
+            }
+            if (esColor) {
+                resultado[posicion] = palabras[i];
+                posicion++;
+            }
+        }
+ 
+        // Después se copian las que no son colores
+        for (int i = 0; i < 8; i++) {
+            boolean esColor = false;
+            for (int j = 0; j < colores.length; j++) {
+                if (palabras[i].equals(colores[j])) {
+                    esColor = true;
+                }
+            }
+            if (!esColor) {
+                resultado[posicion] = palabras[i];
+                posicion++;
+            }
+        }
+ 
+        // Mostrar el array original
+        System.out.println("\nArray original:");
+        for (int i = 0; i < 8; i++) {
+            System.out.print(i + "\t");
+        }
+        System.out.println();
+        for (int i = 0; i < 8; i++) {
+            System.out.print(palabras[i] + "\t");
+        }
+        System.out.println();
+ 
+        // Mostrar el array resultado
+        System.out.println("\nArray resultado:");
+        for (int i = 0; i < 8; i++) {
+            System.out.print(i + "\t");
+        }
+        System.out.println();
+        for (int i = 0; i < 8; i++) {
+            System.out.print(resultado[i] + "\t");
+        }
+         */
+        //--------------------Ejercicio 15 (7.4.1)--------------------\\                                                               .
+/*        
+        Un restaurante nos ha encargado una aplicación para colocar a los clientes en
+        sus mesas. En una mesa se pueden sentar de 0 (mesa vacía) a 4 comensales
+        (mesa llena). Cuando llega un cliente se le pregunta cuántos son. De momento
+        el programa no está preparado para colocar a grupos mayores a 4, por tanto,
+        si un cliente dice por ejemplo que son un grupo de 6, el programa dará el
+        mensaje “Lo siento, no admitimos grupos de 6, haga grupos de 4
+        personas como máximo e intente de nuevo”. Para el grupo que llega,
+        se busca siempre la primera mesa libre (con 0 personas). Si no quedan mesas
+        libres, se busca donde haya un hueco para todo el grupo, por ejemplo si el
+        grupo es de dos personas, se podrá colocar donde haya una o dos personas.
+        Inicialmente, las mesas se cargan con valores aleatorios entre 0 y 4. Cada
+        vez que se sientan nuevos clientes se debe mostrar el estado de las mesas.
+        Los grupos no se pueden romper aunque haya huecos sueltos suficientes. El
+        funcionamiento del programa se ilustra a continuación:
+         */
+/*
+         Scanner teclado = new Scanner(System.in);
+        int[] ocupacion = new int[10];
+ 
+        // llenar las mesas con valores 0 - 4
+        for (int i = 0; i < 10; i++) {
+            ocupacion[i] = (int) (Math.random() * 5);
+        }
+ 
+        // mostrar  mesas  iniciales
+        System.out.print("Mesa n\t\t");
+        for (int i = 0; i < 10; i++) {
+            System.out.print((i + 1) + "\t");
+        }
+        System.out.print("\nOcupacion\t");
+        for (int i = 0; i < 10; i++) {
+            System.out.print(ocupacion[i] + "\t");
+        }
+        System.out.println();
+ 
+        System.out.println("Cuantos sois? (Introduzca -1 para salir del programa): ");
+        int grupo = teclado.nextInt();
+ 
+        while (grupo != -1) {
+ 
+            if (grupo < 1 || grupo > 4) {
+                if (grupo > 4) {
+                    System.out.println("Lo siento, no admitimos grupos de " + grupo
+                            + ", haga grupos de 4 personas como maximo e intente de nuevo.");
+                } else {
+                    System.out.println("Numero de personas no valido. Intente de nuevo.");
+                }
+            } else {
+                int mesa = -1;
+                boolean compartida = false;
+ 
+                // Buscar la primera mesa libre (con 0 personas)
+                for (int i = 0; i < 10; i++) {
+                    if (mesa == -1 && ocupacion[i] == 0) {
+                        mesa = i;
+                    }
+                }
+ 
+                // Si no hay mesa libre, buscar la primera con hueco para todo el grupo
+                if (mesa == -1) {
+                    for (int i = 0; i < 10; i++) {
+                        if (mesa == -1 && ocupacion[i] + grupo <= 4) {
+                            mesa = i;
+                            compartida = true;
+                        }
+                    }
+                }
+ 
+                if (mesa == -1) {
+                    System.out.println("Lo siento, en estos momentos no queda sitio.");
+                } else {
+                    ocupacion[mesa] = ocupacion[mesa] + grupo;
+                    if (compartida) {
+                        System.out.println("Tendran que compartir mesa. Por favor, sientense en la mesa numero "
+                                + (mesa + 1) + ".");
+                    } else {
+                        System.out.println("Por favor, sientense en la mesa numero " + (mesa + 1) + ".");
+                    }
+                }
+ 
+                // Mostrar el estado de las mesas
+                System.out.print("\nMesa n\t\t");
+                for (int i = 0; i < 10; i++) {
+                    System.out.print((i + 1) + "\t");
+                }
+                System.out.print("\nOcupacion\t");
+                for (int i = 0; i < 10; i++) {
+                    System.out.print(ocupacion[i] + "\t");
+                }
+                System.out.println();
+            }
+ 
+            System.out.print("\nCuantos sois? (Introduzca -1 para salir del programa): ");
+            grupo = teclado.nextInt();
+        }
+*/
+        //--------------------Ejercicio 15 (7.4.1)--------------------\\                                                               .
+/*      
+        Escribe un programa que rellene un array de 20 elementos con números ente-
+        ros aleatorios comprendidos entre 0 y 400 (ambos incluidos). A continuación
+        el programa mostrará el array y preguntará si el usuario quiere resaltar los
+        múltiplos de 5 o los múltiplos de 7. Seguidamente se volverá a mostrar el
+        array escribiendo los números que se quieren resaltar entre corchetes.
+         */
+/*
+        Scanner teclado = new Scanner(System.in);
+        int[] num = new int[20];
+
+        // bucle para los 20 nº del 0-400
+        for (int i = 0; i < 20; i++) {
+            num[i] = (int) (Math.random() * 401);
+        }
+
+        // mostrar el array
+        for (int i = 0; i < 20; i++) {
+            System.out.print(num[i] + " ");
+        }
+        System.out.println();
+
+        // sout que calcular, multiplos de 5 o 7
+        int opcion;
+        do {
+            System.out.print("1 - los multiplos de 5, 2 - los multiplos de 7: ");
+            opcion = teclado.nextInt();
+        } while (opcion != 1 && opcion != 2);
+
+        //calcular multiplos de 5 y 7
+        int divisor;
+        if (opcion == 1) {
+            divisor = 5;
+        } else {
+            divisor = 7;
+        }
+
+        // mostrar el array resaltando los múltiplos entre corchetes
+        for (int i = 0; i < 20; i++) {
+            if (num[i] % divisor == 0) {
+                System.out.print("[" + num[i] + "] ");
+            } else {
+                System.out.print(num[i] + " ");
+            }
+        }
+*/
     }
-
 }
