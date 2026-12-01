@@ -14,7 +14,7 @@ import javax.sound.midi.Soundbank;
  */
 public class Arrays {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
 
         //--------------------Ejercicio 1 (7.4.1)--------------------\\
 /*        
@@ -740,12 +740,72 @@ public class Arrays {
         Modifica el programa anterior de tal forma que los números que se introducen
         en el array se generen de forma aleatoria (valores entre 100 y 999)..
 */ 
+/*
+        int[][] num = new int[5][6];
+        
+        // pedir numeros para rellenar el array
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 5; j++) {
+                System.out.print("Introduce el valor de la fila " + i + ", columna " + j + ": ");
+                num[i][j] = (int) (Math.random() * 900) + 100;
+            }
+        }
+
+        // sumas
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 5; j++) {
+                num[i][5] += num[i][j];   // suma de la fila i (última columna)
+                num[4][j] += num[i][j];   // suma de la columna j (última fila)
+                num[4][5] += num[i][j];   // suma total (esquina inferior derecha)
+            }
+        }
+
+        // 3. sout tabla
+        System.out.println("\nTabla con sumas parciales:");
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 6; j++) {
+                System.out.print(num[i][j] + "\t");
+            }
+            System.out.println();
+        }
+*/
         //--------------------Ejercicio 4 (7.4.2)--------------------\\                                                               .
 /*      
         Modifica el programa anterior de tal forma que las sumas parciales y la suma
         total aparezcan en la pantalla con un pequeño retardo, dando la impresión de
         que el ordenador se queda “pensando” antes de mostrar los números..
 */ 
+/*
+        int[][] num = new int[5][6];
+
+    // rellenar con números aleatorios entre 100 y 999
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 5; j++) {
+            num[i][j] = (int) (Math.random() * 900) + 100;
+        }
+    }
+
+    // sumas
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 5; j++) {
+            num[i][5] += num[i][j];   // suma de la fila i
+            num[4][j] += num[i][j];   // suma de la columna j
+            num[4][5] += num[i][j];   // suma total
+        }
+    }
+
+    // sout tabla con retardo
+    System.out.println("Tabla con sumas parciales:");
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 6; j++) {
+            if (i == 4 || j == 5) {
+                Thread.sleep(350);   // pausa de 0,35 segundos antes de cada suma
+            }
+            System.out.print(num[i][j] + "\t");
+        }
+        System.out.println();
+    }
+*/
         //--------------------Ejercicio 5 (7.4.2)--------------------\\                                                               .
  /*      
         Realiza un programa que rellene un array de 6 filas por 10 columnas con
@@ -753,16 +813,122 @@ public class Arrays {
         A continuación, el programa deberá dar la posición tanto del máximo como
         del mínimo..
 */ 
-        //--------------------Ejercicio 6 (7.4.2)--------------------\\                                                               .
+ /*
+        int[][] num = new int[6][10];
+
+    // rellenar con números entre 0 y 1000 (ambos incluidos)
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 10; j++) {
+            num[i][j] = (int) (Math.random() * 1001);
+        }
+    }
+
+    // mostrar la tabla
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 10; j++) {
+            System.out.print(num[i][j] + "\t");
+        }
+        System.out.println();
+    }
+
+    // buscar máximo y mínimo con su posición
+    int max = num[0][0];
+    int min = num[0][0];
+    int filaMax = 0, colMax = 0;
+    int filaMin = 0, colMin = 0;
+
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 10; j++) {
+            if (num[i][j] > max) {
+                max = num[i][j];
+                filaMax = i;
+                colMax = j;
+            }
+            if (num[i][j] < min) {
+                min = num[i][j];
+                filaMin = i;
+                colMin = j;
+            }
+        }
+    }
+
+    System.out.println("Maximo: " + max + " en la fila " + filaMax + ", columna " + colMax);
+    System.out.println("Minimo: " + min + " en la fila " + filaMin + ", columna " + colMin);
+} 
+*/
+        //--------------------Ejercicio 6 (7.4.2)--------------------\\                                                               .xxxxxx
 /*      
         Modifica el programa anterior de tal forma que no se repita ningún número en
         el array.
 */ 
+/*
+        int[][] num = new int[6][10];
+
+    // rellenar sin repetir números
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 10; j++) {
+
+            int nuevo;
+            boolean repetido;
+
+            do {
+                nuevo = (int) (Math.random() * 1001);
+                repetido = false;
+
+                // buscar si ya está en las casillas rellenadas
+                for (int a = 0; a < 6; a++) {
+                    for (int b = 0; b < 10; b++) {
+                        if (num[a][b] == nuevo) {
+                            repetido = true;
+                        }
+                    }
+                }
+            } while (repetido);
+
+            num[i][j] = nuevo;
+        }
+    }
+
+    // mostrar la tabla
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 10; j++) {
+            System.out.print(num[i][j] + "\t");
+        }
+        System.out.println();
+    }
+
+    // buscar máximo y mínimo con su posición
+    int max = num[0][0];
+    int min = num[0][0];
+    int filaMax = 0, colMax = 0;
+    int filaMin = 0, colMin = 0;
+
+    for (int i = 0; i < 6; i++) {
+        for (int j = 0; j < 10; j++) {
+            if (num[i][j] > max) {
+                max = num[i][j];
+                filaMax = i;
+                colMax = j;
+            }
+            if (num[i][j] < min) {
+                min = num[i][j];
+                filaMin = i;
+                colMin = j;
+            }
+        }
+    }
+
+    System.out.println("\nMáximo: " + max + " en la fila " + filaMax + ", columna " + colMax);
+    System.out.println("Mínimo: " + min + " en la fila " + filaMin + ", columna " + colMin);
+*/
         //--------------------Ejercicio 7 (7.4.2)--------------------\\                                                               .
 /*      
         Mejora el juego “Busca el tesoro” de tal forma que si hay una mina a una casilla
         de distancia, el programa avise diciendo ¡Cuidado! ¡Hay una mina cerca!.
 */ 
+
+
+
         //--------------------Ejercicio 8 (7.4.2)--------------------\\                                                               .
 /*      
         Escribe un programa que, dada una posición en un tablero de ajedrez, nos diga
@@ -771,6 +937,9 @@ public class Arrays {
         64 casillas. Las columnas se indican con las letras de la “a” a la “h” y las filas
         se indican del 1 al 8.
 */
+
+
+
         //--------------------Ejercicio 9 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza un programa que sea capaz de rotar todos los elementos de una
@@ -779,9 +948,16 @@ public class Arrays {
         azar entre 0 y 100. Se debe mostrar tanto la matriz original como la matriz
         resultado, ambas con los números convenientemente alineados..       
 */
+
+
+
         //--------------------Ejercicio 10 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza el juego de las tres en raya.
 */
+
+
+
     }
 }
+
