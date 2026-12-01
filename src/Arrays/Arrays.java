@@ -548,7 +548,7 @@ public class Arrays {
         Los grupos no se pueden romper aunque haya huecos sueltos suficientes. El
         funcionamiento del programa se ilustra a continuación:
          */
-/*
+ /*
          Scanner teclado = new Scanner(System.in);
         int[] ocupacion = new int[10];
  
@@ -628,7 +628,7 @@ public class Arrays {
             System.out.print("\nCuantos sois? (Introduzca -1 para salir del programa): ");
             grupo = teclado.nextInt();
         }
-*/
+         */
         //--------------------Ejercicio 15 (7.4.1)--------------------\\                                                               .
 /*      
         Escribe un programa que rellene un array de 20 elementos con números ente-
@@ -637,7 +637,7 @@ public class Arrays {
         múltiplos de 5 o los múltiplos de 7. Seguidamente se volverá a mostrar el
         array escribiendo los números que se quieren resaltar entre corchetes.
          */
-/*
+ /*
         Scanner teclado = new Scanner(System.in);
         int[] num = new int[20];
 
@@ -675,9 +675,8 @@ public class Arrays {
                 System.out.print(num[i] + " ");
             }
         }
-*/
-/* -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
-        
+         */
+ /* -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
         //--------------------Ejercicio 1 (7.4.2)--------------------\\                                                               .
 /*      
         Define un array de números enteros de 3 filas por 6 columnas con nombre num
@@ -685,9 +684,20 @@ public class Arrays {
         los elementos del array dispuestos en forma de tabla como se muestra en la
         figura.
          */
+ /*
+        int[][] num = {
+            {0, 30, 2, 0, 0, 5},
+            {75, 0, 0, 0, 0, 0},
+            {0, 0, -2, 9, 0, 11}
+        };
 
-
-
+        for (int i = 0; i < num.length; i++) {
+            for (int j = 0; j < num[i].length; j++) {
+                System.out.print(num[i][j] + "\t");
+            }
+            System.out.println();
+        }
+         */
         //--------------------Ejercicio 2 (7.4.2)--------------------\\                                                               .
 /*      
         Escribe un programa que pida 20 números enteros. Estos números se deben
@@ -695,52 +705,64 @@ public class Arrays {
         sumas parciales de filas y columnas igual que si de una hoja de cálculo se
         tratara. La suma total debe aparecer en la esquina inferior derecha.
          */
+/*
+         Scanner teclado = new Scanner(System.in);
+        int[][] num = new int[5][6];
+        
+        // pedir numeros para rellenar el array
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 5; j++) {
+                System.out.print("Introduce el valor de la fila " + i + ", columna " + j + ": ");
+                num[i][j] = teclado.nextInt();
+            }
+        }
 
+        // sumas
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 5; j++) {
+                num[i][5] += num[i][j];   // suma de la fila i (última columna)
+                num[4][j] += num[i][j];   // suma de la columna j (última fila)
+                num[4][5] += num[i][j];   // suma total (esquina inferior derecha)
+            }
+        }
 
-
+        // 3. sout tabla
+        System.out.println("\nTabla con sumas parciales:");
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 6; j++) {
+                System.out.print(num[i][j] + "\t");
+            }
+            System.out.println();
+        }
+*/
         //--------------------Ejercicio 3 (7.4.2)--------------------\\                                                               .
 /*      
         Modifica el programa anterior de tal forma que los números que se introducen
         en el array se generen de forma aleatoria (valores entre 100 y 999)..
-         */
-
-
-
+*/ 
         //--------------------Ejercicio 4 (7.4.2)--------------------\\                                                               .
 /*      
         Modifica el programa anterior de tal forma que las sumas parciales y la suma
         total aparezcan en la pantalla con un pequeño retardo, dando la impresión de
         que el ordenador se queda “pensando” antes de mostrar los números..
-         */
-
-
-
+*/ 
         //--------------------Ejercicio 5 (7.4.2)--------------------\\                                                               .
-/*      
+ /*      
         Realiza un programa que rellene un array de 6 filas por 10 columnas con
         números enteros positivos comprendidos entre 0 y 1000 (ambos incluidos).
         A continuación, el programa deberá dar la posición tanto del máximo como
         del mínimo..
-         */
-
-
-
+*/ 
         //--------------------Ejercicio 6 (7.4.2)--------------------\\                                                               .
 /*      
         Modifica el programa anterior de tal forma que no se repita ningún número en
         el array.
-         */
-
-
-
+*/ 
         //--------------------Ejercicio 7 (7.4.2)--------------------\\                                                               .
 /*      
         Mejora el juego “Busca el tesoro” de tal forma que si hay una mina a una casilla
         de distancia, el programa avise diciendo ¡Cuidado! ¡Hay una mina cerca!.
-         */
-
-
-
+*/ 
         //--------------------Ejercicio 8 (7.4.2)--------------------\\                                                               .
 /*      
         Escribe un programa que, dada una posición en un tablero de ajedrez, nos diga
@@ -748,10 +770,7 @@ public class Arrays {
         indica en la figura, el alfil se mueve siempre en diagonal. El tablero cuenta con
         64 casillas. Las columnas se indican con las letras de la “a” a la “h” y las filas
         se indican del 1 al 8.
-        */
-
-
-
+*/
         //--------------------Ejercicio 9 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza un programa que sea capaz de rotar todos los elementos de una
@@ -759,16 +778,10 @@ public class Arrays {
         debe tener 12 filas por 12 columnas y debe contener números generados al
         azar entre 0 y 100. Se debe mostrar tanto la matriz original como la matriz
         resultado, ambas con los números convenientemente alineados..       
-        */
-
-
-
+*/
         //--------------------Ejercicio 10 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza el juego de las tres en raya.
-         */
-
-
-
+*/
     }
 }
