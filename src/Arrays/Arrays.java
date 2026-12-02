@@ -743,7 +743,7 @@ public class Arrays {
         sumas parciales de filas y columnas igual que si de una hoja de cálculo se
         tratara. La suma total debe aparecer en la esquina inferior derecha.
          */
-/*
+ /*
          Scanner teclado = new Scanner(System.in);
         int[][] num = new int[5][6];
         
@@ -772,13 +772,13 @@ public class Arrays {
             }
             System.out.println();
         }
-*/
+         */
         //--------------------Ejercicio 3 (7.4.2)--------------------\\                                                               .
 /*      
         Modifica el programa anterior de tal forma que los números que se introducen
         en el array se generen de forma aleatoria (valores entre 100 y 999)..
-*/ 
-/*
+         */
+ /*
         int[][] num = new int[5][6];
         
         // pedir numeros para rellenar el array
@@ -806,14 +806,14 @@ public class Arrays {
             }
             System.out.println();
         }
-*/
+         */
         //--------------------Ejercicio 4 (7.4.2)--------------------\\                                                               .
 /*      
         Modifica el programa anterior de tal forma que las sumas parciales y la suma
         total aparezcan en la pantalla con un pequeño retardo, dando la impresión de
         que el ordenador se queda “pensando” antes de mostrar los números..
-*/ 
-/*
+         */
+ /*
         int[][] num = new int[5][6];
 
     // rellenar con números aleatorios entre 100 y 999
@@ -843,14 +843,14 @@ public class Arrays {
         }
         System.out.println();
     }
-*/
+         */
         //--------------------Ejercicio 5 (7.4.2)--------------------\\                                                               .
- /*      
+        /*      
         Realiza un programa que rellene un array de 6 filas por 10 columnas con
         números enteros positivos comprendidos entre 0 y 1000 (ambos incluidos).
         A continuación, el programa deberá dar la posición tanto del máximo como
         del mínimo..
-*/ 
+         */
  /*
         int[][] num = new int[6][10];
 
@@ -893,13 +893,13 @@ public class Arrays {
     System.out.println("Maximo: " + max + " en la fila " + filaMax + ", columna " + colMax);
     System.out.println("Minimo: " + min + " en la fila " + filaMin + ", columna " + colMin);
 } 
-*/
+         */
         //--------------------Ejercicio 6 (7.4.2)--------------------\\                                                               .xxxxxx
 /*      
         Modifica el programa anterior de tal forma que no se repita ningún número en
         el array.
-*/ 
-/*
+         */
+ /*
         int[][] num = new int[6][10];
 
     // rellenar sin repetir números
@@ -958,15 +958,12 @@ public class Arrays {
 
     System.out.println("\nMáximo: " + max + " en la fila " + filaMax + ", columna " + colMax);
     System.out.println("Mínimo: " + min + " en la fila " + filaMin + ", columna " + colMin);
-*/
+         */
         //--------------------Ejercicio 7 (7.4.2)--------------------\\                                                               .
 /*      
         Mejora el juego “Busca el tesoro” de tal forma que si hay una mina a una casilla
         de distancia, el programa avise diciendo ¡Cuidado! ¡Hay una mina cerca!.
-*/ 
-
-
-
+         */
         //--------------------Ejercicio 8 (7.4.2)--------------------\\                                                               .
 /*      
         Escribe un programa que, dada una posición en un tablero de ajedrez, nos diga
@@ -974,10 +971,7 @@ public class Arrays {
         indica en la figura, el alfil se mueve siempre en diagonal. El tablero cuenta con
         64 casillas. Las columnas se indican con las letras de la “a” a la “h” y las filas
         se indican del 1 al 8.
-*/
-
-
-
+         */
         //--------------------Ejercicio 9 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza un programa que sea capaz de rotar todos los elementos de una
@@ -985,17 +979,97 @@ public class Arrays {
         debe tener 12 filas por 12 columnas y debe contener números generados al
         azar entre 0 y 100. Se debe mostrar tanto la matriz original como la matriz
         resultado, ambas con los números convenientemente alineados..       
-*/
-
-
-
+         */
         //--------------------Ejercicio 10 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza el juego de las tres en raya.
-*/
+         */
+        Scanner teclado = new Scanner(System.in);
+        char[][] num = new char[3][3];
 
+// PASO 1: rellenar el tablero con '_'
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                num[i][j] = '_';
+            }
+        }
 
+        System.out.println("(G U I A) El tablero se distribuye asi usando numeros");
+        System.out.println("1\t2\t3");
+        System.out.println("4\t5\t6");
+        System.out.println("7\t8\t9");
+        System.out.println();
+
+        char turno = 'X';
+        int jugadas = 0;
+        boolean hayGanador = false;
+
+// PASO 4: repetir turnos hasta que alguien gane o se llene el tablero
+        while (!hayGanador && jugadas < 9) {
+
+            System.out.print("(" + turno + ") Turno Jugador " + (turno == 'X' ? 1 : 2)
+                    + ", elige una casilla (usa la guia de arriba): ");
+            int posicion = teclado.nextInt();
+
+            // PASO 6: validar la jugada
+            if (posicion < 1 || posicion > 9) {
+                System.out.println("Posición no válida. Usa un numero del 1 al 9.");
+            } else {
+                int fila = (posicion - 1) / 3;
+                int columna = (posicion - 1) % 3;
+
+                if (num[fila][columna] != '_') {
+                    System.out.println("Esa casilla ya esta ocupada.");
+                } else {
+
+                    // PASO 2: guardar la jugada
+                    num[fila][columna] = turno;
+                    jugadas++;
+
+                    // PASO 3: dibujar el tablero desde el array
+                    System.out.println();
+                    for (int i = 0; i < 3; i++) {
+                        for (int j = 0; j < 3; j++) {
+                            System.out.print(num[i][j] + "\t");
+                        }
+                        System.out.println();
+                    }
+                    System.out.println();
+
+                    // PASO 7: comprobar si ha ganado
+                    for (int k = 0; k < 3; k++) {
+                        if (num[k][0] == turno && num[k][1] == turno && num[k][2] == turno) {
+                            hayGanador = true;   // fila k
+                        }
+                        if (num[0][k] == turno && num[1][k] == turno && num[2][k] == turno) {
+                            hayGanador = true;   // columna k
+                        }
+                    }
+                    if (num[0][0] == turno && num[1][1] == turno && num[2][2] == turno) {
+                        hayGanador = true;       // diagonal \
+                    }
+                    if (num[0][2] == turno && num[1][1] == turno && num[2][0] == turno) {
+                        hayGanador = true;       // diagonal /
+                    }
+
+                    // PASO 5: cambiar de jugador (solo si nadie ha ganado)
+                    if (!hayGanador) {
+                        if (turno == 'X') {
+                            turno = 'O';
+                        } else {
+                            turno = 'X';
+                        }
+                    }
+                }
+            }
+        }
+
+// resultado final
+        if (hayGanador) {
+            System.out.println("¡Ha ganado el Jugador " + (turno == 'X' ? 1 : 2) + " (" + turno + ")!");
+        } else {
+            System.out.println("Empate.");
+        }
 
     }
 }
-
