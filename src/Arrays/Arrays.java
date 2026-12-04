@@ -606,7 +606,7 @@ public class Arrays {
             grupo = teclado.nextInt();
         }
          */
-        //--------------------Ejercicio 15 (7.4.1)--------------------\\                                                               .
+        //--------------------Ejercicio 16 (7.4.1)--------------------\\                                                               .
 /*      
         Escribe un programa que rellene un array de 20 elementos con números ente-
         ros aleatorios comprendidos entre 0 y 400 (ambos incluidos). A continuación
