@@ -529,12 +529,12 @@ public class Arrays {
          Scanner teclado = new Scanner(System.in);
         int[] ocupacion = new int[10];
  
-        // llenar las mesas con valores 0 - 4
+        // llenar las mesas de  0 - 4 personas
         for (int i = 0; i < 10; i++) {
             ocupacion[i] = (int) (Math.random() * 5);
         }
  
-        // mostrar  mesas  iniciales
+        // mesas principio
         System.out.print("Mesa n\t\t");
         for (int i = 0; i < 10; i++) {
             System.out.print((i + 1) + "\t");
@@ -558,17 +558,17 @@ public class Arrays {
                     System.out.println("Numero de personas no valido. Intente de nuevo.");
                 }
             } else {
-                int mesa = -1;
-                boolean compartida = false;
+                int mesa = -1;                                       // pa controlar si ha encontrado mesa o no
+                boolean compartida = false;                // pa controlar si hay que compartir mesa
  
-                // Buscar la primera mesa libre (con 0 personas)
+                // buscar la primera mesa con 0 
                 for (int i = 0; i < 10; i++) {
                     if (mesa == -1 && ocupacion[i] == 0) {
                         mesa = i;
                     }
                 }
  
-                // Si no hay mesa libre, buscar la primera con hueco para todo el grupo
+                // si no hay mesa con 0 persona buscar la primera pa todos
                 if (mesa == -1) {
                     for (int i = 0; i < 10; i++) {
                         if (mesa == -1 && ocupacion[i] + grupo <= 4) {
@@ -590,7 +590,7 @@ public class Arrays {
                     }
                 }
  
-                // Mostrar el estado de las mesas
+                // actualizar mesas
                 System.out.print("\nMesa n\t\t");
                 for (int i = 0; i < 10; i++) {
                     System.out.print((i + 1) + "\t");
