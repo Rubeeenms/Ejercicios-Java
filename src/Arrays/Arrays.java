@@ -497,7 +497,7 @@ public class Arrays {
             }
         }
          */
-        //--------------------Ejercicio 14 (7.4.1)--------------------\\                                                               xxxxxxxxx
+        //--------------------Ejercicio 14 (7.4.1)--------------------\\                                                               
 /*        
         Escribe un programa que pida 8 palabras y las almacene en un array. A
         continuación, las palabras correspondientes a colores se deben almacenar al
@@ -507,68 +507,7 @@ public class Arrays {
         blanco y morado..
          */
  /*
-        Scanner teclado = new Scanner(System.in);
-        String[] palabras = new String[8];
-        String[] resultado = new String[8];
-        String[] colores = {"verde", "rojo", "azul", "amarillo", "naranja",
-            "rosa", "negro", "blanco", "morado"};
- 
-        // Pedir las 8 palabras
-        for (int i = 0; i < 8; i++) {
-            System.out.print("Introduce la palabra " + (i + 1) + ": ");
-            palabras[i] = teclado.next();
-        }
- 
-        // Primero se copian a resultado las palabras que son colores
-        int posicion = 0;
-        for (int i = 0; i < 8; i++) {
-            boolean esColor = false;
-            for (int j = 0; j < colores.length; j++) {
-                if (palabras[i].equals(colores[j])) {
-                    esColor = true;
-                }
-            }
-            if (esColor) {
-                resultado[posicion] = palabras[i];
-                posicion++;
-            }
-        }
- 
-        // Después se copian las que no son colores
-        for (int i = 0; i < 8; i++) {
-            boolean esColor = false;
-            for (int j = 0; j < colores.length; j++) {
-                if (palabras[i].equals(colores[j])) {
-                    esColor = true;
-                }
-            }
-            if (!esColor) {
-                resultado[posicion] = palabras[i];
-                posicion++;
-            }
-        }
- 
-        // Mostrar el array original
-        System.out.println("\nArray original:");
-        for (int i = 0; i < 8; i++) {
-            System.out.print(i + "\t");
-        }
-        System.out.println();
-        for (int i = 0; i < 8; i++) {
-            System.out.print(palabras[i] + "\t");
-        }
-        System.out.println();
- 
-        // Mostrar el array resultado
-        System.out.println("\nArray resultado:");
-        for (int i = 0; i < 8; i++) {
-            System.out.print(i + "\t");
-        }
-        System.out.println();
-        for (int i = 0; i < 8; i++) {
-            System.out.print(resultado[i] + "\t");
-        }
-         */
+                 */
         //--------------------Ejercicio 15 (7.4.1)--------------------\\                                                               .
 /*        
         Un restaurante nos ha encargado una aplicación para colocar a los clientes en
@@ -984,6 +923,7 @@ public class Arrays {
 /*      
         Realiza el juego de las tres en raya.
          */
+/*
         Scanner teclado = new Scanner(System.in);
         char[][] num = new char[3][3];
 
@@ -1070,6 +1010,6 @@ public class Arrays {
         } else {
             System.out.println("Empate.");
         }
-
+*/
     }
 }
