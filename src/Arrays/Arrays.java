@@ -912,6 +912,55 @@ public class Arrays {
         64 casillas. Las columnas se indican con las letras de la “a” a la “h” y las filas
         se indican del 1 al 8.
          */
+Scanner teclado = new Scanner(System.in);
+String[] letras = {"a", "b", "c", "d", "e", "f", "g", "h"};
+    String[][] tablero = new String[8][8];
+ 
+    // Rellena el tablero con el nombre de cada casilla
+    for (int fila = 0; fila < 8; fila++) {
+      for (int columna = 0; columna < 8; columna++) {
+        tablero[fila][columna] = letras[columna] + (fila + 1);
+      }
+    }
+ 
+    int filaAlfil = 0;
+    int columnaAlfil = 0;
+    boolean encontrada = false;
+ 
+    do {
+      System.out.print("Introduzca la posición del alfil: ");
+      String posicion = teclado.nextLine();
+ 
+      for (int fila = 0; fila < 8; fila++) {
+        for (int columna = 0; columna < 8; columna++) {
+          if (tablero[fila][columna].equals(posicion)) {
+            filaAlfil = fila;
+            columnaAlfil = columna;
+            encontrada = true;
+          }
+        }
+      }
+ 
+      if (!encontrada) {
+        System.out.println("Posición no válida.");
+      }
+    } while (!encontrada);
+ 
+    System.out.println("El alfil puede moverse a las siguientes posiciones:");
+ 
+    for (int fila = 0; fila < 8; fila++) {
+      for (int columna = 0; columna < 8; columna++) {
+        int difFilas = fila - filaAlfil;
+        int difColumnas = columna - columnaAlfil;
+ 
+        // En diagonal: las diferencias son iguales o de signo contrario
+        if (((difFilas == difColumnas) || (difFilas == -difColumnas)) && (difFilas != 0)) {
+          System.out.print(tablero[fila][columna] + " ");
+        }
+      }
+    }
+    System.out.println();
+
         //--------------------Ejercicio 9 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza un programa que sea capaz de rotar todos los elementos de una
