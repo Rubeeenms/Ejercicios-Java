@@ -903,6 +903,7 @@ public class Arrays {
         Mejora el juego “Busca el tesoro” de tal forma que si hay una mina a una casilla
         de distancia, el programa avise diciendo ¡Cuidado! ¡Hay una mina cerca!.
          */
+// esta en el proyecto prueba :)
         //--------------------Ejercicio 8 (7.4.2)--------------------\\                                                               .
 /*      
         Escribe un programa que, dada una posición en un tablero de ajedrez, nos diga
