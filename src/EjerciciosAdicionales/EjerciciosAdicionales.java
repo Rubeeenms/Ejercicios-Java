@@ -34,10 +34,19 @@ public class EjerciciosAdicionales {
         */
 // ==========================================================================================================================================================================\\
         
+        int secciones = 4;
+        int meses = 6;
+
         Scanner teclado = new Scanner(System.in);
-        int[][] num = new int[4][6];
+        double[][] ventas = new double[secciones][meses];
         
         System.out.println("Introduce las ventas");
-
+        for (int i = 0; i < secciones; i++) {
+            for (int j = 0; j < meses; j++) {
+                System.out.printf("Seccion %d, mes %d: ", i + 1, j + 1);
+                ventas[i][j] = teclado.nextDouble();
+            }
+        }
+        
     }
 }
