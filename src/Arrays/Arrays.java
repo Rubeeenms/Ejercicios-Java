@@ -507,7 +507,7 @@ public class Arrays {
         blanco y morado..
          */
  /*
-                 */
+         */
         //--------------------Ejercicio 15 (7.4.1)--------------------\\                                                               .
 /*        
         Un restaurante nos ha encargado una aplicación para colocar a los clientes en
@@ -912,6 +912,7 @@ public class Arrays {
         64 casillas. Las columnas se indican con las letras de la “a” a la “h” y las filas
         se indican del 1 al 8.
          */
+ /*
 Scanner teclado = new Scanner(System.in);
 String[] letras = {"a", "b", "c", "d", "e", "f", "g", "h"};
     String[][] tablero = new String[8][8];
@@ -960,7 +961,7 @@ String[] letras = {"a", "b", "c", "d", "e", "f", "g", "h"};
       }
     }
     System.out.println();
-
+         */
         //--------------------Ejercicio 9 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza un programa que sea capaz de rotar todos los elementos de una
@@ -969,11 +970,68 @@ String[] letras = {"a", "b", "c", "d", "e", "f", "g", "h"};
         azar entre 0 y 100. Se debe mostrar tanto la matriz original como la matriz
         resultado, ambas con los números convenientemente alineados..       
          */
+/*
+        final int N = 12;
+        int[][] original = new int[N][N];
+        int[][] rotada = new int[N][N];
+
+        int fila, columna, capa;
+
+        // Rellenamos la matriz con números aleatorios entre 0 y 100 (ambos incluidos)
+        for (fila = 0; fila < N; fila++) {
+            for (columna = 0; columna < N; columna++) {
+                original[fila][columna] = (int) (Math.random() * 101);
+            }
+        }
+
+        for (capa = 0; capa < N / 2; capa++) {
+
+            int primero = capa;       // primera fila/columna de la capa
+            int ultimo = N - 1 - capa; // última fila/columna de la capa
+
+            for (columna = primero; columna < ultimo; columna++) {
+                rotada[primero][columna + 1] = original[primero][columna];
+            }
+
+            for (fila = primero; fila < ultimo; fila++) {
+                rotada[fila + 1][ultimo] = original[fila][ultimo];
+            }
+
+            for (columna = ultimo; columna > primero; columna--) {
+                rotada[ultimo][columna - 1] = original[ultimo][columna];
+            }
+
+            for (fila = ultimo; fila > primero; fila--) {
+                rotada[fila - 1][primero] = original[fila][primero];
+            }
+        }
+
+        // matriz original
+        System.out.println("Matriz original:");
+        System.out.println();
+        for (fila = 0; fila < N; fila++) {
+            for (columna = 0; columna < N; columna++) {
+                System.out.printf("%4d", original[fila][columna]);
+            }
+            System.out.println();
+        }
+
+        // matriz rotada
+        System.out.println();
+        System.out.println("Matriz rotada una posicion en el sentido de las agujas del reloj:");
+        System.out.println();
+        for (fila = 0; fila < N; fila++) {
+            for (columna = 0; columna < N; columna++) {
+                System.out.printf("%4d", rotada[fila][columna]);
+            }
+            System.out.println();
+        }
+*/
         //--------------------Ejercicio 10 (7.4.2)--------------------\\                                                               .
 /*      
         Realiza el juego de las tres en raya.
          */
-/*
+ /*
         Scanner teclado = new Scanner(System.in);
         char[][] num = new char[3][3];
 
@@ -1060,6 +1118,6 @@ String[] letras = {"a", "b", "c", "d", "e", "f", "g", "h"};
         } else {
             System.out.println("Empate.");
         }
-*/
+         */
     }
 }
